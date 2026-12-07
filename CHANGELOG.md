@@ -1,6 +1,35 @@
 # Changelog
 
-## 1.0.0 - 2026-04-13
+## 2.0.0 - 2026-12-07
+
+OpenCode fork, based on the upstream 1.0.0 preset.
+
+### Added
+
+- OpenCode `question` picker support for `/speckit.clarify` and `/speckit.checklist`.
+- Recommended option first, with the label ending in ` (Recommended)` and reasoning in the question text.
+- Free-form answers through the picker's automatic input field.
+- Markdown-table fallback when `question` is unavailable, permission-denied, or cancelled.
+- Batched initial questions for `/speckit.checklist` (up to 3 in one call, follow-ups up to 2).
+
+### Changed
+
+- Rebased both command overrides on the Spec Kit 1.4.8 core commands, preserving extension hooks, constitution loading, question-quality rules, checklist ownership, and `TEMPLATE_CONTENT`.
+- Preset id is now `opencode-ask-questions`; the preset targets OpenCode only.
+- Minimum Spec Kit version is now `>= 1.4.8`.
+
+### Removed
+
+- Claude Code `AskUserQuestion` rendering.
+- The explicit `Short` / `Custom` picker options; OpenCode provides free-form input automatically.
+
+### Attribution
+
+- Forked from [rafagomes/spec-kit-preset-claude-ask-questions](https://github.com/rafagomes/spec-kit-preset-claude-ask-questions) 1.0.0 by 0xrafasec.
+
+## Upstream history
+
+### 1.0.0 - 2026-04-13
 
 - Initial release.
 - Overrides `speckit.clarify` to use Claude Code's `AskUserQuestion` picker instead of Markdown-table rendering.
