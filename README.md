@@ -1,8 +1,8 @@
 # OpenCode Ask Questions Preset
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Spec Kit](https://img.shields.io/badge/spec--kit-%E2%89%A51.4.8-blue)](https://github.com/github/spec-kit)
-[![OpenCode](https://img.shields.io/badge/OpenCode-compatible-5A3FFF)](https://opencode.ai)
+[![Spec Kit](https://img.shields.io/badge/Spec%20Kit-1.4.8%2B-blue.svg)](https://github.com/github/spec-kit)
+[![OpenCode](https://img.shields.io/badge/OpenCode-compatible-5A3FFF.svg)](https://opencode.ai)
 
 > A [Spec Kit](https://github.com/github/spec-kit) preset that replaces the Markdown-table question rendering in `/speckit.clarify` and `/speckit.checklist` with [OpenCode's](https://opencode.ai) native `question` picker — with a recommended option and reasoning on every prompt.
 
