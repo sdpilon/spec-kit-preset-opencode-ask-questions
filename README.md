@@ -16,7 +16,7 @@ Spec Kit's default `clarify` and `checklist` commands surface multiple-choice qu
 
 OpenCode has a native UI for exactly this: the `question` tool. It renders an interactive picker, enforces one-of-N selection, and always offers a free-form answer.
 
-This preset swaps the table rendering for that picker — and bakes in an **always-on recommendation**: before showing options, the agent picks the most suitable one and explains its reasoning in one or two sentences, so you can accept it in one click or deliberately override it.
+This preset swaps the table rendering for that picker — and bakes in an **always-on recommendation**: the agent puts the most suitable option first and explains why in that option's description, so you can accept it in one click or deliberately override it.
 
 ### Before
 
@@ -35,8 +35,9 @@ Please reply with A, B, C, or Short.
 
 An OpenCode picker with:
 
-- **Recommendation surfaced first:** *"Recommended: A — rejecting duplicates keeps the data model deterministic and surfaces ingestion bugs early."*
-- Each option rendered as a selectable row, recommended option first and labelled `(Recommended)`.
+- **Question first:** the picker shows the full question, followed by a plain-language `Why it matters` line.
+- **Recommendation explained:** the recommended option is first, labelled `(Recommended)`, with a sentence or two of reasoning in its description.
+- Each option rendered as a selectable row; OpenCode numbers the options, so labels have no `A.`/`B.`/`C.` prefixes.
 - A free-form answer field, always available without an extra "Short"/"Custom" option.
 - One click → answered → integrated back into the spec or used to build the checklist.
 
@@ -70,7 +71,7 @@ Not for Claude Code. Use [the upstream preset](https://github.com/rafagomes/spec
 ### From a tagged release (recommended)
 
 ```bash
-specify preset add --from https://github.com/sdpilon/spec-kit-preset-opencode-ask-questions/archive/refs/tags/v2.0.1.zip
+specify preset add --from https://github.com/sdpilon/spec-kit-preset-opencode-ask-questions/archive/refs/tags/v2.0.2.zip
 ```
 
 ### From a local clone (for development)
@@ -111,10 +112,10 @@ Each override is a drop-in replacement for the upstream command, with the questi
 ```json
 {
   "questions": [{
-    "question": "**Recommended:** <option> — <reasoning>\n\n**Question:** <question>",
+    "question": "<question>\n\nWhy it matters: <one sentence>",
     "header": "<short topic label>",
     "options": [
-      {"label": "<recommended option> (Recommended)", "description": "<why>"},
+      {"label": "<recommended option> (Recommended)", "description": "<longer reasoning>"},
       {"label": "<other option>", "description": "<description>"}
     ],
     "multiple": false
@@ -128,8 +129,10 @@ No Python hooks, no core patches, no extension registration. The preset is file-
 
 ### Picker details
 
-- The recommended option is always first and its label ends with ` (Recommended)`.
+- The question text leads, followed by a `Why it matters:` line.
+- The recommended option is always first and its label ends with ` (Recommended)`; its description carries the recommendation reasoning.
 - `header` is a short topic label, never the full question.
+- Picker labels omit letter prefixes; OpenCode numbers the options. The fallback Markdown table keeps letters so users can reply with a letter.
 - Free-form input is automatic. The preset does **not** add a `Short`, `Custom`, or `Other` option.
 - `clarify` asks exactly one question per `question` call.
 - `checklist` batches independent initial questions into one call (up to 3) and follow-ups into a second call (up to 2).

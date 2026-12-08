@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2 - 2026-12-08
+
+### Changed
+
+- Picker questions now lead with the question and a plain `Why it matters:` line.
+- Recommended option reasoning moved into the recommended option's description, with a longer explanation.
+- Removed Markdown bold markers and option letter prefixes from picker strings.
+- No preset behavior changes.
+
 ## 2.0.1 - 2026-12-08
 
 ### Changed

@@ -137,10 +137,10 @@ Execution steps:
     - Present EXACTLY ONE question at a time.
     - Never batch clarification questions: each `question` tool call must contain exactly one question object.
     - **Question writing quality (applies to every question, MC or short-answer):**
-       - Include a `**Question:**` line followed by a full interrogative that ends with `?`. The question text before the `?` must make sense on its own.
+       - Lead with a full interrogative that ends with `?`. The question text before the `?` must make sense on its own.
        - NEVER use a topic label, section heading, or requirement id as the question itself. For example, `Acceptance device/runtime matrix (FR-023)` is INVALID — it is a label, not a question.
-       - After the `?`, the only permitted suffix is an optional parenthesized requirement/question id. Exact format: `**Question:** <interrogative>?` or `**Question:** <interrogative>? (FR-023)`. Never put the id before the `?`, and never use the id (alone or with a topic label) as the whole prompt.
-       - Immediately after the question line, add one plain-language "Why it matters" sentence (the stake for acceptance or shipping).
+       - After the `?`, the only permitted suffix is an optional parenthesized requirement/question id. Exact format: `<interrogative>?` or `<interrogative>? (FR-023)`. Never put the id before the `?`, and never use the id (alone or with a topic label) as the whole prompt.
+       - On the next line, add `Why it matters: <one plain-language sentence>` (the stake for acceptance or shipping).
        - Use everyday wording; introduce jargon only if defined in the same sentence. Self-check: a reader who does not know Spec Kit must be able to answer from the Question line alone. Terse is fine; cryptic labels are not.
     - For multiple‑choice questions:
        - **Analyze all options** and determine the **most suitable option** based on:
@@ -148,27 +148,28 @@ Execution steps:
           - Common patterns in similar implementations
           - Risk reduction (security, performance, maintainability)
           - Alignment with any explicit project goals or constraints visible in the spec
-       - Put the **recommended option first** and end its label with ` (Recommended)`.
+       - Put the recommended option first and end its label with ` (Recommended)`. Put the recommendation reasoning in that option's `description`, not in the question text; make it a sentence or two longer than the other descriptions.
        - Present the question with OpenCode's native `question` tool. Call it exactly once for this question with a single question object:
 
        ```json
        {
          "questions": [{
-           "question": "**Recommended:** A. Reject duplicates — rejecting duplicates keeps the data model deterministic and surfaces ingestion bugs early.\n\n**Question:** How should duplicate records be handled?\n\n**Why it matters:** The choice determines whether ingestion can safely retry and whether conflicts surface to users.",
+           "question": "How should duplicate records be handled?\n\nWhy it matters: The choice determines whether ingestion can safely retry and whether conflicts surface to users.",
            "header": "Duplicate handling",
            "options": [
-             {"label": "A. Reject duplicates (Recommended)", "description": "Fails fast and keeps the data model deterministic."},
-             {"label": "B. Merge duplicates silently", "description": "Keeps ingestion running but hides conflicts."},
-             {"label": "C. Prompt on conflict", "description": "Lets an operator decide case by case."}
+             {"label": "Reject duplicates (Recommended)", "description": "Rejecting duplicates keeps the data model deterministic and surfaces ingestion bugs early. Choose this when the feed can retry batches safely and duplicates should fail loudly."},
+             {"label": "Merge duplicates silently", "description": "Keeps ingestion running but hides conflicts."},
+             {"label": "Prompt on conflict", "description": "Lets an operator decide case by case."}
            ],
            "multiple": false
          }]
        }
        ```
 
+       - Never prefix picker option labels with letters (`A.`, `B.`, `1.`, etc.); OpenCode numbers the options itself.
        - Keep `header` to a short topic label (maximum 30 characters). Never put the full question in `header`; the full question goes in `question`.
        - Use 2–5 options. Do NOT add a "Short", "Custom", or "Other" option: OpenCode automatically provides a free-form answer.
-       - If the `question` tool is unavailable or permission-denied, fall back to this Markdown table and continue:
+       - If the `question` tool is unavailable or permission-denied, state the recommendation first with `Recommended: <option letter> — <reasoning>.` Then fall back to this Markdown table and continue:
 
        | Option | Description |
        |--------|-------------|
@@ -177,19 +178,20 @@ Execution steps:
        | C | <Option C description> (add D/E as needed up to 5) |
        | Short | Provide a different short answer (<=5 words) (Include only if free-form alternative is appropriate) |
 
+       - Letters are for the fallback table only; never use them in the picker.
        - After the fallback table, add: `You can reply with the option letter (e.g., "A"), accept the recommendation by saying "yes" or "recommended", or provide your own short answer.`
        - If the user dismisses the picker, treat the question as skipped; do not immediately re-ask it as a table.
     - For short‑answer style (no meaningful discrete options):
-       - Determine your **suggested answer** based on best practices and context.
+       - Determine your suggested answer based on best practices and context.
        - Call the `question` tool with a single question object:
 
        ```json
        {
          "questions": [{
-           "question": "**Suggested:** 30 days — balances storage cost against the ability to debug recent ingestion problems.\n\n**Question:** How long should failed ingestion payloads be retained?\n\n**Why it matters:** Retention affects storage cost and incident investigation.\n\nFormat: Short answer (≤5 words).",
+           "question": "How long should failed ingestion payloads be retained?\n\nWhy it matters: Retention affects storage cost and incident investigation.\n\nFormat: Short answer (≤5 words).",
            "header": "Retention period",
            "options": [
-             {"label": "30 days (Recommended)", "description": "Recommended — balances storage cost and debugging needs."}
+             {"label": "30 days (Recommended)", "description": "30 days balances storage cost against the ability to debug recent ingestion problems. Accept this unless you need a longer audit window."}
            ],
            "multiple": false
          }]
@@ -197,7 +199,7 @@ Execution steps:
        ```
 
        - Free-form input is automatic; do not add a "Custom" option.
-       - If the `question` tool is unavailable or permission-denied, fall back to plain text: `**Suggested:** <your proposed answer> - <brief reasoning>` followed by `Format: Short answer (<=5 words). You can accept the suggestion by saying "yes" or "suggested", or provide your own answer.`
+       - If the `question` tool is unavailable or permission-denied, fall back to plain text: `Suggested: <your proposed answer> — <brief reasoning>` followed by `Format: Short answer (<=5 words). You can accept the suggestion by saying "yes" or "suggested", or provide your own answer.`
     - After the user answers:
        - If the returned answer is the recommended label (it ends with `(Recommended)`), or the user typed "yes", "recommended", or "suggested", use your previously stated recommendation/suggestion as the answer.
        - If the user typed a free-form answer, use it as the answer.

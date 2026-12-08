@@ -110,12 +110,13 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Use OpenCode's native `question` tool for the initial questions and for follow-ups.
    - Batch independent questions into one call: ask Q1–Q3 together in a single `question` call with up to three question objects, and Q4–Q5 together in a second call with up to two. If a later question depends on an earlier answer, ask it sequentially instead.
    - Each question object MUST include:
-     - `question`: the checklist question text.
+     - `question`: the checklist question text, followed on a new line by `Why it matters: <one plain-language sentence>`.
      - `header`: a 2–4 word topic label (max 30 chars). Never put the full question in `header`.
-     - `options`: up to 5 `{label, description}` objects, where `label` is the candidate value and `description` is the "Why It Matters" text. Put the recommended candidate first and end its label with ` (Recommended)`.
+     - `options`: up to 5 `{label, description}` objects, where `label` is the candidate value and `description` is the "Why It Matters" text. Put the recommended candidate first and end its label with ` (Recommended)`. Put the recommendation reasoning in that candidate's `description`, and make it a sentence or two longer than the others.
      - `multiple`: false.
+   - Never prefix picker option labels with letters (`A.`, `B.`, `1.`, etc.); OpenCode numbers the options itself.
    - Do NOT add a "Custom", "Other", or "Short" option: OpenCode automatically provides a free-form answer. If no meaningful candidate options exist, ask the question in plain text without the tool.
-   - If the `question` tool is unavailable or permission-denied, fall back to a compact table with columns: Option | Candidate | Why It Matters.
+   - If the `question` tool is unavailable or permission-denied, state the recommendation first with `Recommended: <candidate> — <reasoning>.` Then fall back to a compact table with columns: Option | Candidate | Why It Matters.
    - Never ask the user to restate what they already said.
    - Avoid speculative categories (no hallucination). If uncertain, ask explicitly: "Confirm whether X belongs in scope."
    - Example call for two independent questions:
@@ -124,19 +125,19 @@ You **MUST** consider the user input before proceeding (if not empty).
      {
        "questions": [
          {
-           "question": "Should the checklist cover integration touchpoints with the billing API?",
+           "question": "Should the checklist cover integration touchpoints with the billing API?\n\nWhy it matters: Scope decides whether the checklist catches cross-service contract failures or stays focused on local requirements.",
            "header": "Scope",
            "options": [
-             {"label": "Local module only (Recommended)", "description": "Keeps the checklist focused on requirements you can verify inside this feature."},
+             {"label": "Local module only (Recommended)", "description": "Keeps the checklist focused on requirements you can verify inside this feature, which matches a small reviewable change. Choose this unless the feature's main risk is at a service boundary."},
              {"label": "Include integration touchpoints", "description": "Adds cross-service failure modes and contract checks."}
            ],
            "multiple": false
          },
          {
-           "question": "Is this a lightweight pre-commit sanity list or a formal release gate?",
+           "question": "Is this a lightweight pre-commit sanity list or a formal release gate?\n\nWhy it matters: Depth determines whether the checklist needs evidence and sign-off or just a quick review.",
            "header": "Depth",
            "options": [
-             {"label": "Lightweight pre-commit (Recommended)", "description": "Matches a small change with limited blast radius."},
+             {"label": "Lightweight pre-commit (Recommended)", "description": "A lightweight pre-commit pass matches a small change with limited blast radius; a formal gate would add sign-off overhead without reducing risk here."},
              {"label": "Formal release gate", "description": "Adds sign-off and evidence requirements."}
            ],
            "multiple": false
