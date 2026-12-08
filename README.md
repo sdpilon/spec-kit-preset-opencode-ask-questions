@@ -70,7 +70,7 @@ Not for Claude Code. Use [the upstream preset](https://github.com/rafagomes/spec
 ### From a tagged release (recommended)
 
 ```bash
-specify preset add --from https://github.com/sdpilon/spec-kit-preset-opencode-ask-questions/archive/refs/tags/v2.0.0.zip
+specify preset add --from https://github.com/sdpilon/spec-kit-preset-opencode-ask-questions/archive/refs/tags/v2.0.1.zip
 ```
 
 ### From a local clone (for development)

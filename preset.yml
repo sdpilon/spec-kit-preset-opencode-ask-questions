@@ -3,7 +3,7 @@ schema_version: "1.0"
 preset:
   id: "opencode-ask-questions"
   name: "OpenCode Ask Questions"
-  version: "2.0.0"
+  version: "2.0.1"
   description: "Upgrades /speckit.clarify and /speckit.checklist on OpenCode from Markdown-table prompts to the native question picker, with a recommended option and reasoning on every question."
   author: "sdpilon"
   repository: "https://github.com/sdpilon/spec-kit-preset-opencode-ask-questions"

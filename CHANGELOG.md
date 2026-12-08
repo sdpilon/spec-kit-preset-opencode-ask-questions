@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.1 - 2026-12-08
+
+### Changed
+
+- Updated README badges to use Badgen, including the dynamic repository license badge and the OpenCode icon.
+- Fixed badge rendering through GitHub's image proxy.
+
+### Notes
+
+- No preset behavior changes; this is a documentation release.
+
 ## 2.0.0 - 2026-12-07
 
 OpenCode fork, based on the upstream 1.0.0 preset.
