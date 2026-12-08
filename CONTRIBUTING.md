@@ -95,10 +95,14 @@ Always test against a throwaway project, never a real project.
 
    ```bash
    git commit -am "release: vX.Y.Z"
-   git tag vX.Y.Z
+   git tag -s vX.Y.Z -m "release: vX.Y.Z"
    git push origin main vX.Y.Z
    gh release create vX.Y.Z --generate-notes
    ```
+
+   `tag.gpgSign=true` makes annotated tags signed by default. Always pass
+   `-m`: without a message Git opens an editor, which hangs in non-interactive
+   agent sessions. `-s` makes the signing intent explicit.
 
 4. Note that the fork already contains upstream's `v1.0.0` tag. Start fork
    releases at `v2.0.0` and never reuse an upstream tag.
